@@ -1,20 +1,16 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Eduardo Paim — Software Development · Artificial Intelligence" width="100%">
+  <img src="assets/banner.png" alt="Eduardo Paim — Software, AI and Automation. Building intelligent software and orchestrating AI-powered development workflows." width="100%">
 </p>
 
 <p align="center">
-  <sub>SOFTWARE DEVELOPMENT &nbsp;&nbsp;·&nbsp;&nbsp; ARTIFICIAL INTELLIGENCE &nbsp;&nbsp;·&nbsp;&nbsp; AI ORCHESTRATION</sub>
-</p>
-
-<p align="center">
-  <i>Building intelligent software and orchestrating AI-powered development workflows.</i>
+  <sub>SOFTWARE DEVELOPMENT &nbsp;·&nbsp; ARTIFICIAL INTELLIGENCE &nbsp;·&nbsp; AI ORCHESTRATION</sub>
 </p>
 
 <br>
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
 
-### About Me
+### 01 / About me
 
 I'm Eduardo Paim, a software developer from Caxias do Sul, Brazil, with a technical background in cyber-systems for industrial automation. Currently at Teknike — Solutions for Food Process.
 
@@ -24,7 +20,7 @@ I care about software that is practical, readable and made to be used.
 
 <br>
 
-### Tech Stack
+### 02 / Tech stack
 
 | Area | Stack |
 | :-- | :-- |
@@ -34,7 +30,7 @@ I care about software that is practical, readable and made to be used.
 
 <br>
 
-### Featured Projects
+### 03 / Featured projects
 
 **[OfficeAI](https://github.com/PaimEdu-DEV/OfficeAI)**<br>
 <sub>TYPESCRIPT · ELECTRON · REACT · PHASER · CLAUDE AGENT SDK</sub><br>
@@ -56,13 +52,27 @@ Pixel-art medieval RPG where players learn Python and JavaScript by defeating vi
 
 <br>
 
-### GitHub Activity
+### 04 / GitHub activity
 
 <p align="center">
   <img src="assets/activity.svg" width="100%" alt="Contributions, active days, streak and most used languages over the last 12 months">
 </p>
 
 <p align="center"><sub>Generated daily from public GitHub data by a workflow in this repository.</sub></p>
+
+<br>
+
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
+
+### 05 / Let's talk
+
+Have a project to get off the ground? Send a message and tell me what you need.
+
+<p>
+  <a href="https://wa.me/5554999597493?text=Ol%C3%A1%20Eduardo%2C%20vim%20atrav%C3%A9s%20do%20GitHub"><img src="assets/btn-whatsapp.png" alt="Chat on WhatsApp" height="44"></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/eduardo-dos-santos-paim/"><img src="assets/btn-linkedin.png" alt="LinkedIn" height="44"></a>
+</p>
 
 <br>
 
