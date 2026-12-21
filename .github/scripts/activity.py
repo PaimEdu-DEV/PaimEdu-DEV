@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import base64
 import urllib.request
 from collections import Counter
 from datetime import date
@@ -12,9 +13,22 @@ USER = os.environ.get("GH_USER", "PaimEdu-DEV")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/activity.svg"
 
-BG, WHITE, GRAY, LINE = "#0D1117", "#FFFFFF", "#8B949E", "#21262D"
-LEVELS = ["#161B22", "#2D333B", "#545D68", "#8B949E", "#FFFFFF"]
-FONT = "Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+# Eduardo Paim visual identity: preto, papel and lima, Anton + B612 Mono
+BG, WHITE, GRAY, LINE, LIMA = "#10110F", "#F4F4ED", "#A3A69A", "#2A2C27", "#D1FF12"
+LEVELS = ["#1E201C", "#3B4513", "#66800F", "#9CC411", LIMA]
+SHADES = [LIMA, "#F4F4ED", "#A3A69A", "#6B6E63", "#3A3C36"]
+TITLE = "Anton, Impact, 'Arial Narrow', sans-serif"
+MONO = "'B612 Mono', ui-monospace, SFMono-Regular, Consolas, monospace"
+FONTS = os.path.join(os.path.dirname(OUT) or ".", "fonts")
+
+
+def font_face(family, file):
+    """Embed the kit's WOFF2 so the card keeps its typography inside an <img>."""
+    path = os.path.join(FONTS, file)
+    if not os.path.exists(path):
+        return ""
+    data = base64.b64encode(open(path, "rb").read()).decode()
+    return f"@font-face{{font-family:'{family}';src:url(data:font/woff2;base64,{data}) format('woff2')}}"
 
 
 def get(url, api=False):
@@ -82,21 +96,26 @@ def build(days, repo_count, langs):
     o = []
     o.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="360" viewBox="0 0 {W} 360" '
              f'role="img" aria-label="GitHub activity for {USER}: {total} contributions in the last year">')
-    o.append(f'<style>text{{font-family:{FONT}}}.k{{fill:{GRAY};font-size:11px;letter-spacing:1.6px}}'
-             f'.v{{fill:{WHITE};font-size:30px;font-weight:600;letter-spacing:-0.5px}}'
-             f'.l{{fill:{GRAY};font-size:12px}}</style>')
-    o.append(f'<rect width="{W}" height="360" rx="10" fill="{BG}"/>')
-    o.append(f'<rect x="0.5" y="0.5" width="{W-1}" height="359" rx="10" fill="none" stroke="{LINE}"/>')
-    o.append(f'<text x="{PAD}" y="48" class="k">ACTIVITY · LAST 12 MONTHS</text>')
+    o.append(f'<style>{font_face("Anton", "anton.woff2")}{font_face("B612 Mono", "b612-mono.woff2")}'
+             f'text{{font-family:{MONO}}}.k{{fill:{GRAY};font-size:11px;letter-spacing:.3px}}'
+             f'.v{{fill:{WHITE};font-family:{TITLE};font-size:40px;letter-spacing:-.5px}}'
+             f'.l{{fill:{GRAY};font-size:11px;letter-spacing:.3px;text-transform:uppercase}}</style>')
+    o.append(f'<rect width="{W}" height="360" rx="16" fill="{BG}"/>')
+    o.append(f'<rect x="0.5" y="0.5" width="{W-1}" height="359" rx="16" fill="none" stroke="{LINE}"/>')
+    o.append(f'<g fill="{LIMA}" transform="translate({PAD} 39) skewX(-25)">'
+             f'<rect x="4" width="4" height="10"/><rect x="11" width="4" height="10"/><rect x="18" width="4" height="10"/></g>')
+    o.append(f'<text x="{PAD+32}" y="48" class="k">ACTIVITY · LAST 12 MONTHS</text>')
     o.append(f'<text x="{W-PAD}" y="48" class="k" text-anchor="end">UPDATED {date.today():%d.%m.%Y}</text>')
 
     metrics = [(f"{total:,}", "contributions"), (str(active), "active days"),
                (str(longest), "longest streak, days"), (str(repo_count), "public repositories")]
     col = (W - 2 * PAD) / 4
+    lima_style = f' style="fill:{LIMA}"'
     for i, (v, label) in enumerate(metrics):
         x = PAD + i * col
-        o.append(f'<text x="{x}" y="100" class="v">{escape(v)}</text>')
-        o.append(f'<text x="{x}" y="122" class="l">{escape(label)}</text>')
+        o.append(f'<text x="{x}" y="104" class="v" transform="skewX(-8)" transform-origin="{x} 104"'
+                 f'{lima_style if i == 0 else ""}>{escape(v)}</text>')
+        o.append(f'<text x="{x}" y="128" class="l">{escape(label)}</text>')
 
     # heatmap: weeks as columns, Sunday on top
     cell, gap, top = 11, 3, 152
@@ -113,19 +132,19 @@ def build(days, repo_count, langs):
     # languages: thin stacked bar + legend
     y = 278
     o.append(f'<text x="{PAD}" y="{y}" class="k">MOST USED LANGUAGES · PUBLIC REPOSITORIES</text>')
-    shades = ["#FFFFFF", "#C9D1D9", "#8B949E", "#545D68", "#30363D"]
+    shades = SHADES
     s = sum(b for _, b in langs) or 1
     x, bw = PAD, W - 2 * PAD
     for i, (name, b) in enumerate(langs):
         w = bw * b / s
-        o.append(f'<rect x="{x:.1f}" y="{y+14}" width="{max(w-2,1):.1f}" height="4" fill="{shades[i]}"/>')
+        o.append(f'<rect x="{x:.1f}" y="{y+14}" width="{max(w-2,1):.1f}" height="6" rx="3" fill="{shades[i]}"/>')
         x += w
     lx = PAD
     for i, (name, b) in enumerate(langs):
         label = f"{name} {100*b/s:.0f}%"
         o.append(f'<rect x="{lx}" y="{y+36}" width="8" height="8" rx="2" fill="{shades[i]}"/>')
         o.append(f'<text x="{lx+14}" y="{y+44}" class="l">{escape(label)}</text>')
-        lx += 14 + len(label) * 7 + 24
+        lx += 14 + len(label) * 7.2 + 24
     o.append("</svg>")
     return "\n".join(o)
 
