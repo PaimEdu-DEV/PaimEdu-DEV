@@ -95,7 +95,7 @@ def build(days, repo_count, langs):
     current, longest = streaks(days)
     o = []
     o.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="360" viewBox="0 0 {W} 360" '
-             f'role="img" aria-label="GitHub activity for {USER}: {total} contributions in the last year">')
+             f'role="img" aria-label="Atividade de {USER} no GitHub: {total} contribuições no último ano">')
     o.append(f'<style>{font_face("Anton", "anton.woff2")}{font_face("B612 Mono", "b612-mono.woff2")}'
              f'text{{font-family:{MONO}}}.k{{fill:{GRAY};font-size:11px;letter-spacing:.3px}}'
              f'.v{{fill:{WHITE};font-family:{TITLE};font-size:40px;letter-spacing:-.5px}}'
@@ -104,11 +104,11 @@ def build(days, repo_count, langs):
     o.append(f'<rect x="0.5" y="0.5" width="{W-1}" height="359" rx="16" fill="none" stroke="{LINE}"/>')
     o.append(f'<g fill="{LIMA}" transform="translate({PAD} 39) skewX(-25)">'
              f'<rect x="4" width="4" height="10"/><rect x="11" width="4" height="10"/><rect x="18" width="4" height="10"/></g>')
-    o.append(f'<text x="{PAD+32}" y="48" class="k">ACTIVITY · LAST 12 MONTHS</text>')
-    o.append(f'<text x="{W-PAD}" y="48" class="k" text-anchor="end">UPDATED {date.today():%d.%m.%Y}</text>')
+    o.append(f'<text x="{PAD+32}" y="48" class="k">ATIVIDADE · ÚLTIMOS 12 MESES</text>')
+    o.append(f'<text x="{W-PAD}" y="48" class="k" text-anchor="end">ATUALIZADO EM {date.today():%d.%m.%Y}</text>')
 
-    metrics = [(f"{total:,}", "contributions"), (str(active), "active days"),
-               (str(longest), "longest streak, days"), (str(repo_count), "public repositories")]
+    metrics = [(f"{total:,}".replace(",", "."), "contribuições"), (str(active), "dias ativos"),
+               (str(longest), "maior sequência, dias"), (str(repo_count), "repositórios públicos")]
     col = (W - 2 * PAD) / 4
     lima_style = f' style="fill:{LIMA}"'
     for i, (v, label) in enumerate(metrics):
@@ -127,11 +127,11 @@ def build(days, repo_count, langs):
         k = idx + offset
         x, y = left + (k // 7) * (cell + gap), top + (k % 7) * (cell + gap)
         o.append(f'<rect x="{x:.1f}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{LEVELS[lvl]}">'
-                 f'<title>{n} on {d.isoformat()}</title></rect>')
+                 f'<title>{n} em {d:%d/%m/%Y}</title></rect>')
 
     # languages: thin stacked bar + legend
     y = 278
-    o.append(f'<text x="{PAD}" y="{y}" class="k">MOST USED LANGUAGES · PUBLIC REPOSITORIES</text>')
+    o.append(f'<text x="{PAD}" y="{y}" class="k">LINGUAGENS MAIS USADAS · REPOSITÓRIOS PÚBLICOS</text>')
     shades = SHADES
     s = sum(b for _, b in langs) or 1
     x, bw = PAD, W - 2 * PAD
