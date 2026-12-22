@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Eduardo Paim — Software, IA e automação. Construo software inteligente e orquestro fluxos de desenvolvimento com IA." width="100%">
+  <img src="assets/banner.png?v=pt" alt="Eduardo Paim — Software, IA e automação. Construo software inteligente e orquestro fluxos de desenvolvimento com IA." width="100%">
 </p>
 
 <p align="center">
@@ -55,7 +55,7 @@ RPG medieval em pixel art em que o jogador aprende Python e JavaScript derrotand
 ### 04 / Atividade no GitHub
 
 <p align="center">
-  <img src="assets/activity.svg" width="100%" alt="Contribuições, dias ativos, maior sequência e linguagens mais usadas nos últimos 12 meses">
+  <img src="assets/activity.svg?v=pt" width="100%" alt="Contribuições, dias ativos, maior sequência e linguagens mais usadas nos últimos 12 meses">
 </p>
 
 <p align="center"><sub>Atualizado diariamente com dados públicos do GitHub por um workflow deste repositório.</sub></p>
@@ -69,7 +69,7 @@ RPG medieval em pixel art em que o jogador aprende Python e JavaScript derrotand
 Tem um projeto para tirar do papel? Mande uma mensagem e me conte do que você precisa.
 
 <p>
-  <a href="https://wa.me/5554999597493?text=Ol%C3%A1%20Eduardo%2C%20vim%20atrav%C3%A9s%20do%20GitHub"><img src="assets/btn-whatsapp.png" alt="Chamar no WhatsApp" height="44"></a>
+  <a href="https://wa.me/5554999597493?text=Ol%C3%A1%20Eduardo%2C%20vim%20atrav%C3%A9s%20do%20GitHub"><img src="assets/btn-whatsapp.png?v=pt" alt="Chamar no WhatsApp" height="44"></a>
   &nbsp;
   <a href="https://www.linkedin.com/in/eduardo-dos-santos-paim/"><img src="assets/btn-linkedin.png" alt="LinkedIn" height="44"></a>
 </p>
